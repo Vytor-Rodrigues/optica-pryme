@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Óptica Pryme — Óculos de grau e solares</title>
+  <meta name="description" content="Óptica Pryme: armações atemporais de grau e de sol, lentes sob medida e ajuste feito na loja.">
+  <meta name="theme-color" content="#B2AA9B">
+  <link rel="icon" href="assets/logo-pryme.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="topo" id="topo">
+    <a href="#inicio" class="marca" aria-label="Óptica Pryme — início">
+      <img src="assets/logo-pryme.png" alt="Óptica Pryme" width="96" height="72">
+    </a>
+
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#inicio" class="ativo">Início</a>
+      <a href="#colecao">Coleção</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <div class="acoes">
+      <a href="#colecao" class="icone-btn favs" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.4 5c2 0 3.4 1.1 4.1 2.4h3C14.2 6.1 15.6 5 17.6 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z"/></svg>
+        <span class="favs-n" data-favs-count>0</span>
+      </a>
+      <a href="#contato" class="btn-whats" data-contato="Olá! Vim pelo site da Óptica Pryme e gostaria de atendimento.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        <span data-contato-rotulo>Fale com a loja</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero-rings" aria-hidden="true"></div>
+
+      <figure class="hero-foto">
+        <img src="https://images.unsplash.com/photo-1786826940640-6d26e1ebfe3d?w=1000&h=1250&q=80&auto=format&fit=crop&crop=top"
+             alt="Mulher segurando um par de óculos redondos de metal em frente ao olho">
+      </figure>
+
+      <div class="hero-texto">
+        <p class="eyebrow">Óculos de grau · Solares · Lentes</p>
+        <h1 class="foco">
+          <span>O clássico</span>
+          <span>em <em>foco</em></span>
+        </h1>
+        <p class="hero-sub">Armações atemporais, lentes feitas para o seu grau e ajuste sob medida. Óculos que atravessam as estações e continuam com a sua cara.</p>
+        <div class="hero-ctas">
+          <a href="#colecao" class="btn-pill">Ver coleção <i aria-hidden="true">↗</i></a>
+          <a href="#contato" class="link-sub">Visite a loja</a>
+        </div>
+      </div>
+
+      <div class="hero-faixa">
+        <div class="faixa-cab">
+          <div>
+            <h2>Em destaque</h2>
+            <p>Os clássicos que mais saem da vitrine.</p>
+          </div>
+          <a href="#colecao" class="link-sub claro">Ver todos os óculos ↗</a>
+        </div>
+
+        <div class="faixa-grid" id="destaques">
+          <!-- os 3 destaques entram aqui, antes do card abaixo (script.js) -->
+          <aside class="card-promo">
+            <div class="promo-texto">
+              <h3>Formatos atemporais para todo rosto</h3>
+              <a href="#colecao" class="link-sub">Conheça os óculos de grau ↗</a>
+            </div>
+            <img src="https://images.unsplash.com/photo-1758600587730-a11917c13b85?w=800&q=80&auto=format&fit=crop" alt="Mulher sorrindo usando óculos de grau redondos" loading="lazy">
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CATEGORIAS ============ -->
+    <section class="categorias reveal" aria-label="Categorias">
+      <a href="#colecao" data-filtro-link="grau" class="cat">
+        <span class="cat-nome">Óculos de grau</span>
+        <span class="cat-info">Acetato e metal, do redondo ao gatinho</span>
+      </a>
+      <a href="#colecao" data-filtro-link="sol" class="cat">
+        <span class="cat-nome">Óculos de sol</span>
+        <span class="cat-info">Proteção UV com estilo</span>
+      </a>
+      <a href="#servicos" class="cat">
+        <span class="cat-nome">Lentes</span>
+        <span class="cat-info">Monofocais, multifocais e com filtros</span>
+      </a>
+      <a href="#servicos" class="cat">
+        <span class="cat-nome">Ajustes e consertos</span>
+        <span class="cat-info">Seu óculos de volta no lugar</span>
+      </a>
+    </section>
+
+    <!-- ============ COLEÇÃO ============ -->
+    <section class="colecao" id="colecao">
+      <div class="sec-cab reveal">
+        <div>
+          <p class="eyebrow">Coleção</p>
+          <h2>Escolha aqui, <em>experimente</em> na loja</h2>
+        </div>
+        <div class="filtros" role="tablist" aria-label="Filtrar coleção">
+          <button role="tab" aria-selected="true" data-filtro="todos">Todos</button>
+          <button role="tab" aria-selected="false" data-filtro="grau">Grau</button>
+          <button role="tab" aria-selected="false" data-filtro="sol">Sol</button>
+          <button role="tab" aria-selected="false" data-filtro="favs">Favoritos</button>
+        </div>
+      </div>
+
+      <div class="grade" id="grade">
+        <!-- produtos renderizados por script.js -->
+      </div>
+      <p class="vazio" id="vazio" hidden>Você ainda não favoritou nenhum modelo. Toque no coração de uma armação para guardá-la aqui.</p>
+    </section>
+
+    <!-- ============ SERVIÇOS + TABELA ============ -->
+    <section class="servicos" id="servicos">
+      <div class="snellen reveal" aria-label="Agende sua visita">
+        <ol>
+          <li class="l1"><span>E</span><small>20/200</small></li>
+          <li class="l2"><span>AGENDE</span><small>20/100</small></li>
+          <li class="l3"><span>SUA VISITA</span><small>20/70</small></li>
+          <li class="l4"><span>E ESCOLHA COM</span><small>20/50</small></li>
+          <li class="l5"><span>CALMA O SEU</span><small>20/40</small></li>
+          <li class="l6"><span>PRÓXIMO CLÁSSICO</span><small>20/30</small></li>
+          <li class="l7"><span>SE VOCÊ LEU ATÉ AQUI, ÓTIMO</span><small>20/20</small></li>
+        </ol>
+        <a href="#contato" class="btn-pill escuro" data-contato="Olá! Gostaria de agendar um horário na Óptica Pryme."><span data-contato-rotulo-cta>Falar com a loja</span> <i aria-hidden="true">↗</i></a>
+      </div>
+
+      <div class="serv-lista reveal">
+        <p class="eyebrow">Serviços</p>
+        <h2>Do primeiro teste ao <em>ajuste</em> final</h2>
+        <ul>
+          <li>
+            <h3>Consultoria de armação</h3>
+            <p>Ajudamos a encontrar o formato e a cor que valorizam o seu rosto.</p>
+          </li>
+          <li>
+            <h3>Lentes sob medida</h3>
+            <p>Monofocais, multifocais, filtro de luz azul, antirreflexo e fotossensíveis, montadas para o seu grau.</p>
+          </li>
+          <li>
+            <h3>Medição precisa</h3>
+            <p>Distância pupilar e altura das lentes medidas na loja, para enxergar bem em todas as distâncias.</p>
+          </li>
+          <li>
+            <h3>Ajuste e manutenção</h3>
+            <p>Óculos escorregando ou apertando? Passe na loja que a gente ajusta, troca plaquetas e parafusos.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="sobre" id="sobre">
+      <div class="sobre-texto reveal">
+        <p class="eyebrow">Sobre a Pryme</p>
+        <h2>Óculos que <em>nunca</em> saem de moda.</h2>
+        <p class="lead">Acreditamos em armações bem feitas, de formatos que resistem ao tempo. Você experimenta com calma e recebe uma opinião sincera sobre o que combina com o seu rosto e a sua rotina.</p>
+        <p>Da escolha da armação à montagem das lentes, cuidamos de cada etapa para que o óculos fique certo — no visual e na visão.</p>
+        <dl class="sobre-pontos">
+          <div><dt>Curadoria</dt><dd>Armações atemporais de grau e de sol</dd></div>
+          <div><dt>Lentes</dt><dd>Medidas e montadas para o seu grau</dd></div>
+          <div><dt>Pós-venda</dt><dd>Ajuste sempre que precisar</dd></div>
+        </dl>
+      </div>
+
+      <div class="galeria" aria-label="Inspirações da coleção">
+        <figure class="reveal">
+          <img src="https://images.unsplash.com/photo-1552942362-50ecec295033?w=700&h=930&q=80&auto=format&fit=crop" alt="Mulher usando óculos de grau de aro fino" loading="lazy" width="382" height="510">
+          <figcaption>Grau · Aro fino</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="https://images.unsplash.com/photo-1760337871482-9dd93e75fa88?w=700&h=930&q=80&auto=format&fit=crop" alt="Óculos de grau de metal dourado" loading="lazy" width="382" height="510">
+          <figcaption>Grau · Metal dourado</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="https://images.unsplash.com/photo-1749525694644-3d841c068361?w=700&h=930&q=80&auto=format&fit=crop" alt="Óculos de sol redondo com ponte dupla e lente marrom" loading="lazy" width="382" height="510">
+          <figcaption>Solar · Redondo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="contato" id="contato">
+      <div class="contato-card reveal">
+        <div class="contato-titulo">
+          <p class="eyebrow claro">Visite a loja</p>
+          <h2>Venha experimentar <em>pessoalmente</em></h2>
+          <p>Traga sua receita ou venha só experimentar. Separamos algumas armações para você antes de chegar, é só avisar.</p>
+          <div class="hero-ctas">
+            <a href="#contato" class="btn-pill claro" data-contato="Olá! Gostaria de visitar a Óptica Pryme."><span data-contato-rotulo-cta>Falar com a loja</span> <i aria-hidden="true">↗</i></a>
+            <a href="#" class="link-sub claro" id="como-chegar" target="_blank" rel="noopener">Como chegar ↗</a>
+          </div>
+        </div>
+        <dl class="contato-info">
+          <div><dt>Endereço</dt><dd data-cfg="endereco">[Rua e número]<br>[Bairro] — [Cidade]/[UF]</dd></div>
+          <div><dt>Horário</dt><dd data-cfg="horario">[Dias e horários]</dd></div>
+          <div><dt>Telefone</dt><dd data-cfg="telefone">[(00) 0000-0000]</dd></div>
+          <div data-status><dt>Status agora</dt><dd data-aberto>—</dd></div>
+        </dl>
+        <div class="mapa" hidden>
+          <iframe title="Mapa da Óptica Pryme" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="rodape">
+    <img src="assets/logo-pryme.png" alt="Óptica Pryme" width="160" height="120" loading="lazy">
+    <nav aria-label="Rodapé">
+      <a href="#colecao">Coleção</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <p>© <span id="ano"></span> Óptica Pryme.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
