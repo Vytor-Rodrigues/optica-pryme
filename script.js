@@ -12,9 +12,17 @@ const LOJA = {
   telefone: '+5551995438760',
   // Endereço completo, usado no mapa e no link "Como chegar"
   mapa: 'Óptica Pryme, Rua dos Maias, 1970 - Rubem Berta, Porto Alegre - RS, 91170-200',
-  // Horário por dia da semana (0 = domingo). [abre, fecha] em horas decimais (9.5 = 9h30); null = fechado
-  // Ex.: [null, [9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [9, 13]]
-  horario: [],
+  // Horário por dia da semana (0 = domingo). Cada dia é uma lista de períodos [abre, fecha]
+  // em horas decimais (9.5 = 9h30); null = fechado. Seg a sáb: 10h–12h e 13h–19h.
+  horario: [
+    null,                    // domingo
+    [[10, 12], [13, 19]],    // segunda
+    [[10, 12], [13, 19]],    // terça
+    [[10, 12], [13, 19]],    // quarta
+    [[10, 12], [13, 19]],    // quinta
+    [[10, 12], [13, 19]],    // sexta
+    [[10, 12], [13, 19]],    // sábado
+  ],
 };
 
 /* ---------- PRODUTOS da coleção ----------
@@ -167,6 +175,33 @@ const fmtHora = (h) => {
   return mm ? `${hh}h${String(mm).padStart(2, '0')}` : `${hh}h`;
 };
 
+// Devolve { aberta, texto } para um dia da semana (0 = domingo) e uma hora decimal.
+function calcularStatus(dia, agora) {
+  const hoje = LOJA.horario[dia] || [];
+  const periodo = hoje.find(([abre, fecha]) => agora >= abre && agora < fecha);
+  if (periodo) return { aberta: true, texto: `Aberta agora · até as ${fmtHora(periodo[1])}` };
+
+  // ainda abre hoje? (antes de abrir ou na pausa do almoço)
+  const proximoHoje = hoje.find(([abre]) => abre > agora);
+  if (proximoHoje) {
+    const jaAbriu = hoje.some(([abre]) => abre <= agora);
+    return {
+      aberta: false,
+      texto: jaAbriu
+        ? `Pausa para almoço · reabre às ${fmtHora(proximoHoje[0])}`
+        : `Fechada · abre hoje às ${fmtHora(proximoHoje[0])}`,
+    };
+  }
+  for (let i = 1; i <= 7; i++) {
+    const d = (dia + i) % 7;
+    const periodos = LOJA.horario[d];
+    if (!periodos || !periodos.length) continue;
+    const quando = i === 1 ? 'amanhã' : ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][d];
+    return { aberta: false, texto: `Fechada · abre ${quando} às ${fmtHora(periodos[0][0])}` };
+  }
+  return { aberta: false, texto: 'Fechada' };
+}
+
 function statusLoja() {
   const el = document.querySelector('[data-aberto]');
   if (!el) return;
@@ -177,18 +212,9 @@ function statusLoja() {
   const pega = (t) => partes.find((p) => p.type === t).value;
   const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(pega('weekday'));
   const agora = Number(pega('hour')) + Number(pega('minute')) / 60;
-  const hoje = LOJA.horario[dia];
-  const aberta = hoje && agora >= hoje[0] && agora < hoje[1];
-  el.classList.toggle('aberta', !!aberta);
-  if (aberta) { el.textContent = `Aberta agora · até as ${fmtHora(hoje[1])}`; return; }
-  for (let i = 0; i < 7; i++) {
-    const d = (dia + i) % 7;
-    const h = LOJA.horario[d];
-    if (!h || (i === 0 && agora >= h[0])) continue;
-    const quando = i === 0 ? 'hoje' : i === 1 ? 'amanhã' : ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][d];
-    el.textContent = `Fechada · abre ${quando} às ${fmtHora(h[0])}`;
-    return;
-  }
+  const { aberta, texto } = calcularStatus(dia, agora);
+  el.classList.toggle('aberta', aberta);
+  el.textContent = texto;
 }
 statusLoja();
 setInterval(statusLoja, 60000);
