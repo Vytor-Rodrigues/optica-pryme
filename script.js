@@ -7,11 +7,11 @@
    (mapa, "aberta agora") e os botões de contato levam para a seção Contato. */
 const LOJA = {
   // WhatsApp com DDI + DDD, só dígitos (ex.: '5551999998888')
-  whatsapp: '',
+  whatsapp: '5551995438760',
   // Telefone para ligar, com DDI (ex.: '+555133334444'). Usado se não houver WhatsApp.
-  telefone: '',
+  telefone: '+5551995438760',
   // Endereço completo, usado no mapa e no link "Como chegar"
-  mapa: '',
+  mapa: 'Óptica Pryme, Rua dos Maias, 1970 - Rubem Berta, Porto Alegre - RS, 91170-200',
   // Horário por dia da semana (0 = domingo). [abre, fecha] em horas decimais (9.5 = 9h30); null = fechado
   // Ex.: [null, [9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [9, 13]]
   horario: [],
