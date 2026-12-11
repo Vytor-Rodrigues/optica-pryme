@@ -94,14 +94,20 @@ p { margin: 0; }
   position: fixed; inset: 0 0 auto 0; z-index: 50;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   padding: 18px calc(var(--pad) + 24px);
-  transition: background .3s ease, padding .3s ease, box-shadow .3s ease;
+  transition: padding .3s ease;
 }
-.topo.rolado {
+/* o vidro fosco fica num pseudo-elemento: backdrop-filter no próprio .topo
+   prenderia o menu do celular (position: fixed) dentro do cabeçalho */
+.topo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
   background: rgba(233,233,231,.82);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  padding-top: 10px; padding-bottom: 10px;
   box-shadow: 0 1px 0 var(--linha);
+  opacity: 0; transition: opacity .3s ease;
+  pointer-events: none;
 }
+.topo.rolado { padding-top: 10px; padding-bottom: 10px; }
+.topo.rolado::before { opacity: 1; }
 .marca { display: block; }
 .marca img {
   width: 96px; height: 72px; object-fit: cover;
